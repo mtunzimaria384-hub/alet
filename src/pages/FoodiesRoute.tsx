@@ -368,13 +368,13 @@ export function FoodiesRoute() {
                 >
                   <span className="text-sm">🍔</span>
                   <span className="text-[10px] font-medium text-gray-700">View your foodies</span>
-                  {cart.length > 0 && (
+                  {unselectedFoods.length > 0 && (
                     <motion.span
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] font-bold rounded-full w-4 h-4 flex items-center justify-center"
                     >
-                      {cart.length}
+                      {unselectedFoods.length}
                     </motion.span>
                   )}
                 </motion.button>
@@ -547,7 +547,7 @@ export function FoodiesRoute() {
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             >
               <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-3xl">
-                <h2 className="text-xl font-bold text-gray-900">Your Food ({cart.length})</h2>
+                <h2 className="text-xl font-bold text-gray-900">Your Food ({unselectedFoods.length})</h2>
                 <motion.button
                   onClick={() => setShowCurrentLocationModal(false)}
                   className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
