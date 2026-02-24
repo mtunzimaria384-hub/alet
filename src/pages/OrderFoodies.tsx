@@ -17,13 +17,13 @@ export const OrderFoodies: React.FC = () => {
 
   useEffect(() => {
     if (!storeId) {
-      navigate('/shop');
+      navigate('/shop', { replace: true });
       return;
     }
 
     const store = mockStores.find(s => s.id === storeId);
     if (!store) {
-      navigate('/shop');
+      navigate('/shop', { replace: true });
       return;
     }
 
@@ -97,7 +97,7 @@ export const OrderFoodies: React.FC = () => {
       <div className="flex flex-col h-screen items-center justify-center bg-gray-50">
         <p className="text-gray-600 mb-4">Store not found or no items available</p>
         <button
-          onClick={() => navigate('/shop')}
+          onClick={() => navigate(-1)}
           className="px-6 py-3 bg-green-600 text-white rounded-2xl font-semibold hover:bg-green-700"
         >
           Back to Shop
@@ -116,7 +116,7 @@ export const OrderFoodies: React.FC = () => {
       <div className="fixed top-0 left-0 right-0 z-10 bg-white px-4 py-3 border-b border-gray-100">
         <div className="flex items-center justify-between mb-3">
           <motion.button
-            onClick={() => navigate('/shop')}
+            onClick={() => navigate(-1)}
             whileTap={{ scale: 0.95 }}
             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >

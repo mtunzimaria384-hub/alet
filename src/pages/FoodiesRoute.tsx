@@ -303,7 +303,7 @@ export function FoodiesRoute() {
         <div className="p-3">
           <div className="flex items-center gap-2 mb-3">
             <motion.button
-              onClick={() => navigate('/order-foodies/' + cart[0]?.storeId)}
+              onClick={() => navigate(-1)}
               whileTap={{ scale: 0.95 }}
               className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors flex-shrink-0"
             >
